@@ -10,14 +10,14 @@ profile: python-mcp
 
 toolchain:
   language: python
-  packageManager: pip
+  packageManager: uv
 
 paths:
   api: ./api
   mcp: ./mcp_server          # runnable MCP server (stdio) wrapping your logic
 
 commands:                    # the review flow runs EXACTLY these
-  install: pip install fastapi
+  install: uv pip install --system fastapi
   test:    python -m unittest discover -s src
   lint:    ""
   security: ""
